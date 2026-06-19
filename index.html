@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Touw7chtk</title>
+    <style>
+        body { background: linear-gradient(135deg, #2c3e50, #000000); color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+        .container { background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 20px; backdrop-filter: blur(10px); }
+        button { padding: 10px 20px; margin: 10px; cursor: pointer; border: none; border-radius: 5px; font-weight: bold; transition: 0.3s; }
+        .btn-yes { background-color: #27ae60; color: white; }
+        .btn-no { background-color: #c0392b; color: white; }
+        #message { margin-top: 20px; font-size: 1.2rem; min-height: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="title">توحشتك...</h1>
+        <p id="question">واش حتى نتي توحشتيني؟</p>
+        
+        <button class="btn-yes" onclick="answer('yes')">آه</button>
+        <button class="btn-no" id="noBtn" onclick="answer('no')">لا</button>
+
+        <div id="message"></div>
+
+        <div style="margin-top: 20px;">
+            <iframe width="300" height="150" src="https://www.youtube.com/embed/S2qYJm1e3fI" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <button style="background:none; border:1px solid #fff; color:white; margin-top:20px;" onclick="toggleLang()">Switch Lang</button>
+    </div>
+
+    <script>
+        const BOT_TOKEN = "8759687804:AAEqiHGQjP93tg8TyPpuh2u08ddh5AVgZaI"; 
+        const CHAT_ID = "6676819684";
+        let lang = 'ar';
+
+        function toggleLang() {
+            lang = lang === 'ar' ? 'fr' : 'ar';
+            document.getElementById('title').innerText = lang === 'ar' ? 'توحشتك...' : 'Touw7chtk...';
+            document.getElementById('question').innerText = lang === 'ar' ? 'واش حتى نتي توحشتيني؟' : 'Wach hta nti tw7chtini?';
+        }
+
+        function answer(res) {
+            const msg = document.getElementById('message');
+            if(res === 'yes') {
+                msg.innerHTML = "هادشي اللي كنت كنتسنى! ❤️";
+                fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=قالت ليك آه! ❤️`);
+            } else {
+                msg.innerHTML = "عافاك فكري مزيان.. واش متأكدة؟";
+                document.getElementById('noBtn').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
